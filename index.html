@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Calculator</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #32105c, #090711 65%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: white;
+}
+
+.container {
+    width: 100%;
+    max-width: 390px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.5);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.header h2 {
+    color: #d5aaff;
+    letter-spacing: 1px;
+}
+
+.header button {
+    background: #38204f;
+    color: white;
+    border: none;
+    padding: 9px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.display {
+    background: rgba(0,0,0,0.3);
+    border-radius: 18px;
+    padding: 20px;
+    text-align: right;
+    margin-bottom: 20px;
+    min-height: 115px;
+    overflow: hidden;
+}
+
+#previous {
+    color: #aaa;
+    font-size: 14px;
+    min-height: 20px;
+    overflow-wrap: anywhere;
+}
+
+#result {
+    font-size: 35px;
+    font-weight: bold;
+    color: white;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button.key {
+    border: none;
+    height: 60px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.09);
+    color: white;
+    font-size: 19px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button.key:hover {
+    background: #6535a0;
+    transform: translateY(-3px);
+}
+
+.operator {
+    color: #c58cff !important;
+    background: rgba(130,70,200,0.2) !important;
+}
+
+.special {
+    background: #392052 !important;
+}
+
+.equal {
+    background: linear-gradient(135deg,#a64dff,#6524c8) !important;
+    grid-column: span 2;
+}
+
+.history {
+    margin-top: 20px;
+    border-top: 1px solid #ffffff25;
+    padding-top: 15px;
+}
+
+.history h3 {
+    color: #d5aaff;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+#historyList {
+    max-height: 100px;
+    overflow-y: auto;
+    color: #ccc;
+    font-size: 13px;
+}
+
+.history-item {
+    padding: 5px 0;
+    border-bottom: 1px solid #ffffff15;
+}
+
+footer {
+    text-align: center;
+    margin-top: 20px;
+    color: #999;
+    font-size: 12px;
+}
+
+body.light {
+    background: linear-gradient(135deg,#e8d8ff,#eeeaff);
+    color: #25143c;
+}
+
+body.light .container {
+    background: rgba(255,255,255,.8);
+}
+
+body.light #result {
+    color: #25143c;
+}
+
+body.light button.key {
+    background: #e2d4f5;
+    color: #25143c;
+}
+
+body.light .display {
+    background: #ffffffaa;
+}
+
+@media(max-width:400px) {
+    .container {
+        padding: 17px;
+    }
+    button.key {
+        height: 55px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h2> CALCULATOR</h2>
+        <button onclick="toggleTheme()">☀ Theme</button>
+    </div>
+
+    <div class="display">
+        <div id="previous">Ready to calculate</div>
+        <div id="result">0</div>
+    </div>
+
+    <div class="buttons">
+
+        <button class="key special" onclick="clearAll()">AC</button>
+        <button class="key special" onclick="backspace()">⌫</button>
+        <button class="key operator" onclick="append('%')">%</button>
+        <button class="key operator" onclick="append('/')">÷</button>
+
+        <button class="key" onclick="append('7')">7</button>
+        <button class="key" onclick="append('8')">8</button>
+        <button class="key" onclick="append('9')">9</button>
+        <button class="key operator" onclick="append('*')">×</button>
+
+        <button class="key" onclick="append('4')">4</button>
+        <button class="key" onclick="append('5')">5</button>
+        <button class="key" onclick="append('6')">6</button>
+        <button class="key operator" onclick="append('-')">−</button>
+
+        <button class="key" onclick="append('1')">1</button>
+        <button class="key" onclick="append('2')">2</button>
+        <button class="key" onclick="append('3')">3</button>
+        <button class="key operator" onclick="append('+')">+</button>
+
+        <button class="key special" onclick="append('(')">(</button>
+        <button class="key" onclick="append('0')">0</button>
+        <button class="key" onclick="append('.')">.</button>
+        <button class="key special" onclick="append(')')">)</button>
+
+        <button class="key special" onclick="append('Math.sqrt(')">√</button>
+        <button class="key special" onclick="append('Math.PI')">π</button>
+        <button class="key equal" onclick="calculate()">=</button>
+
+    </div>
+
+    <div class="history">
+        <h3>Calculation History</h3>
+        <div id="historyList">No history yet</div>
+    </div>
+
+    <footer>
+        Designed by Shahbaj | Calculator
+    </footer>
+
+</div>
+
+<script>
+let expression = "";
+let history = [];
+
+const result = document.getElementById("result");
+const previous = document.getElementById("previous");
+
+function append(value) {
+    expression += value;
+    result.innerText = expression.replaceAll('*','×').replaceAll('/','÷');
+}
+
+function clearAll() {
+    expression = "";
+    result.innerText = "0";
+    previous.innerText = "Ready to calculate";
+}
+
+function backspace() {
+    expression = expression.slice(0,-1);
+    result.innerText = expression || "0";
+}
+
+function calculate() {
+    try {
+        if (!expression.trim()) return;
+
+        // Accept only calculator expression characters.
+        if (!/^[0-9+\-*/%.()a-zA-Z]*$/.test(expression)) {
+            throw new Error("Invalid");
+        }
+
+        const safeExpression = expression.replace(
+            /Math\.(sqrt|PI)/g,
+            "Math.$1"
+        );
+
+        if (/[^0-9+\-*/%.()a-zA-Z]/.test(safeExpression)) {
+            throw new Error("Invalid");
+        }
+
+        const value = Function(
+            '"use strict"; return (' + safeExpression + ')'
+        )();
+
+        if (typeof value !== "number" || !Number.isFinite(value)) {
+            throw new Error("Invalid");
+        }
+
+        const answer = Number(value.toPrecision(12));
+
+        previous.innerText = expression + " =";
+        result.innerText = answer;
+
+        history.unshift(expression + " = " + answer);
+
+        document.getElementById("historyList").innerHTML =
+            history.map(item =>
+                `<div class="history-item">${item}</div>`
+            ).join("");
+
+        expression = String(answer);
+
+    } catch(error) {
+        result.innerText = "Error";
+        expression = "";
+    }
+}
+
+function toggleTheme() {
+    document.body.classList.toggle("light");
+}
+
+document.addEventListener("keydown", function(e) {
+    if (/^[0-9.+\-*/%()]$/.test(e.key)) {
+        append(e.key);
+    }
+    else if (e.key === "Enter" || e.key === "=") {
+        calculate();
+    }
+    else if (e.key === "Backspace") {
+        backspace();
+    }
+    else if (e.key === "Escape") {
+        clearAll();
+    }
+});
+</script>
+
+</body>
+</html>
